@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tablet camera</title>
+<style>
+  html,body{margin:0;background:#111;color:#ccc;font:14px -apple-system,sans-serif}
+  #bar{padding:6px 10px} video{width:100%;height:calc(100vh - 34px);object-fit:contain;background:#000}
+</style></head>
+<body>
+<div id="bar">Starting camera…</div>
+<video id="v" autoplay playsinline muted></video>
+<script>
+const bar = document.getElementById('bar'), v = document.getElementById('v');
+async function start() {
+  try {
+    // ask once so the device labels become visible, then pick the Logitech
+    let s = await navigator.mediaDevices.getUserMedia({video: true});
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    const logi = cams.find(d => /logitech|c930/i.test(d.label));
+    if (logi) {
+      s.getTracks().forEach(t => t.stop());
+      s = await navigator.mediaDevices.getUserMedia({video: {deviceId: {exact: logi.deviceId}, width: 1920, height: 1080}});
+    }
+    v.srcObject = s;
+    const t = s.getVideoTracks()[0], st = t.getSettings();
+    bar.textContent = `${t.label}  ${st.width}×${st.height}   (cameras: ${cams.map(c => c.label || '?').join(', ')})`;
+  } catch (e) {
+    bar.textContent = 'Camera error: ' + e.name + ': ' + e.message;
+  }
+}
+start();
+</script>
+</body></html>

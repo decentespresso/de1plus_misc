@@ -1,0 +1,7 @@
+wifi.conf
+*.jks
+*.pass
+logs/
+__pycache__/
+help-app/build/
+qr-setup/
