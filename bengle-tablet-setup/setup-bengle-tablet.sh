@@ -25,7 +25,7 @@
 #      (10 min on battery), no lock screen, full brightness, volume 0, no recent apps in the dock,
 #      Bluetooth on, device and Bluetooth name "Decent Tablet".
 #   6. Tidies the home screen: only Decaid and Decent Help.
-#   7. Forgets Wi-Fi and turns it off, reboots, launches Decaid, prints what's left to do by hand.
+#   7. Forgets our Wi-Fi (Wi-Fi stays on for the customer's network), reboots, launches Decaid, prints what's left to do by hand.
 #
 # Chrome is not updated here (decided 2026-12-16): the Samsung OS update brings a recent Chrome,
 # and Play keeps it current once the customer signs in to Google.
@@ -275,21 +275,28 @@ python3 -u "$HERE/chrome-firstrun.py" "$SERIAL" || warn "open Chrome once by han
 say "6. Home screen: only Decaid and Decent Help"
 "$HERE/tidy-home.py" "$SERIAL" || warn "home screen needs tidying by hand: long-press each extra icon > Remove"
 
-# ---- 7. Wi-Fi off, reboot, launch Decaid ----------------------------------------
-say "7. Wi-Fi off, reboot, final check"
-for id in $(sh_ cmd wifi list-networks | awk 'NR>1 {print $1}' | sort -u); do run cmd wifi forget-network "$id"; done
-put global wifi_scan_always_enabled 0; run svc wifi disable
-ok "Wi-Fi networks forgotten, Wi-Fi and Wi-Fi scanning off (the customer picks their own network)"
+# ---- 7. Forget our Wi-Fi, reboot, launch Decaid --------------------------------
+say "7. Forget our Wi-Fi, reboot, final check"
+forget_wifi() { for id in $(sh_ cmd wifi list-networks | awk 'NR>1 {print $1}' | sort -u); do run cmd wifi forget-network "$id"; done; }
+forget_wifi
+# Wi-Fi stays on (John, 2026-12-17): the customer only has to pick their network.
+put global wifi_scan_always_enabled 0; run svc wifi enable
+# Android saves the forgotten networks to storage a few seconds later: rebooting at once brought
+# the office network back (2026-12-17). Wait, and check again after the reboot.
+sleep 15
+ok "our Wi-Fi networks forgotten, Wi-Fi left on for the customer's network"
 A reboot; sleep 10
 # After the reboot adb needs this Mac to be allowed again unless "Always allow" was ticked: don't hang silently.
 for i in $(seq 1 90); do st=$(adb devices | awk -v s="$SERIAL" '$1==s {print $2}'); [ "$st" = device ] && break
   [ "$i" = 15 ] && [ "$st" = unauthorized ] && warn "tablet shows \"Allow USB debugging?\" again: tick Always allow, tap Allow"; sleep 2; done
 [ "$st" = device ] || { warn "tablet didn't come back on adb after the reboot ($st)"; exit 1; }
 until [ "$(sh_ getprop sys.boot_completed)" = 1 ]; do sleep 2; done; sleep 5
+if sh_ cmd wifi list-networks | grep -q "No networks"; then ok "no saved Wi-Fi networks after the reboot"
+else forget_wifi; sleep 15; sh_ cmd wifi list-networks | grep -q "No networks" && ok "Wi-Fi networks forgotten (second try)" || warn "a Wi-Fi network is still saved: Settings > Connections > Wi-Fi, forget it"; fi
 sh_ monkey -p "$DECAID_PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 && ok "Decaid launched: check it opens" || warn "Decaid didn't launch"
 
 say "Done: $MODEL $SERIAL"
 echo "   Still to do by hand before boxing:"
 echo "   - Pair the tablet with the Bengle in Decaid, then Decaid > Settings > Reset onboarding (keeps the paired machine)."
-echo "   - Turn USB debugging off: Settings > Developer options."
+# USB debugging stays on (John, 2026-12-17): support and re-runs of this script need it.
 for t in ${TODO[@]+"${TODO[@]}"}; do echo "   - $t"; done

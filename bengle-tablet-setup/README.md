@@ -20,12 +20,13 @@ Leave it running: every tablet you plug in is set up automatically, several at o
 per tablet in `logs/`. Or run one tablet in the foreground with `./setup-bengle-tablet.sh`.
 
 A run takes about 20–40 minutes, mostly the Samsung OS update. At the end the tablet reboots
-with Wi-Fi off and Decaid open.
+with Decaid open and Wi-Fi on but not connected, ready for the customer's network.
 
 ## Each tablet, by hand at the end
 
 1. Pair it with the Bengle in Decaid, then Decaid > Settings > **Reset onboarding** (keeps the paired machine).
-2. Settings > Developer options > turn **USB debugging** off.
+
+USB debugging stays on (decided 2026-12-17), so support and later re-runs of the script can reach the tablet.
 
 ## What the script does
 
@@ -37,7 +38,7 @@ with Wi-Fi off and Decaid open.
 | 4 | Help + wallpaper | `help-app/decent-help.apk`: a "Decent Help" icon that opens decentespresso.com/help in Chrome; it also sets the wallpaper built into it |
 | 5 | Settings | Daily Board off, Chrome default browser and ready to use (`chrome-firstrun.py`: no account, every prompt declined, default tiles removed, Discover feed off, new-tab tiles for the Decent pages in `TILES`; tiles need Wi-Fi), screen on while charging (10 min on battery), no lock screen, full brightness, volume 0, no recent apps in the dock, Bluetooth on, named "Decent Tablet" |
 | 6 | Home screen | `tidy-home.py` long-presses every other icon/widget and taps Remove, then places Decaid and Decent Help left of the machine (positions in `POSITIONS`), switches off the Google Discover page and deletes empty pages. App list: dissolves the Samsung/Google folders, removes icons of removed apps and Play's queued "Pending…" installs, puts Decaid and Decent Help first |
-| 7 | Finish | forgets Wi-Fi and turns it off, reboots, opens Decaid |
+| 7 | Finish | forgets our Wi-Fi networks (Wi-Fi stays on, so the customer just picks theirs), reboots, opens Decaid |
 
 ## Changing the wallpaper or the Decent Help link
 

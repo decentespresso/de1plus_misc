@@ -110,7 +110,7 @@ Next/Agree/Skip/More/Accept button on every page.
 | 4 | Installs "Decent Help" (a tiny app that opens decentespresso.com/help in Chrome) and sets the Bengle wallpaper (the help app carries it) | Customers find help in one tap |
 | 5 | Settings, listed below | |
 | 6 | Tidies the home screen: removes every icon and widget except Decaid and Decent Help, turns off the Google Discover page, deletes empty pages, cleans the app list | One UI has no adb command for layout, so this drives the launcher like a person, finding items by name |
-| 7 | Forgets Wi-Fi, turns Wi-Fi and Wi-Fi scanning off, reboots, opens Decaid | The customer picks their own network |
+| 7 | Forgets our Wi-Fi networks but leaves Wi-Fi on, waits 15 s, reboots, checks they're still gone, opens Decaid | The customer only has to pick their own network |
 
 **Apps removed, and why**
 
@@ -153,8 +153,9 @@ Next/Agree/Skip/More/Accept button on every page.
 - Device and Bluetooth name "Decent Tablet", Bluetooth on (the Bengle connects over Bluetooth).
 - Decaid gets "display over other apps", so it can open itself at boot once Decaid supports it.
 
-Left by hand for now: pair with the Bengle in Decaid, then Decaid > Settings > Reset onboarding;
-turn USB debugging off.
+Left by hand for now: pair with the Bengle in Decaid, then Decaid > Settings > Reset onboarding.
+USB debugging stays on, on purpose: support and later re-runs of the script can reach the tablet
+without clicking through Settings again.
 
 ## Traps we hit (read these first)
 
@@ -180,6 +181,8 @@ turn USB debugging off.
 - **Factory reset over adb**: `am start -a android.settings.MASTER_CLEAR` is blocked (needs a
   system permission). Going through Settings search > Factory data reset > Reset > Delete all
   with uiautomator taps works.
+- **Forgetting Wi-Fi, then rebooting at once, doesn't stick**: Android writes the change to
+  storage a few seconds later, so the network was back after the reboot. Wait ~15 s first.
 - **Don't edit a bash script while it runs**: bash reads it as it goes.
 - **GitHub downloads from a web page**: api.github.com allows cross-site requests, but the final
   release-asset download host does not, so a browser page can't fetch the Decaid APK directly.
