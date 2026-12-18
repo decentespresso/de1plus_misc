@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decent tablet setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Decent tablet setup</h1>
+  <p class="lede">Sets up a Samsung Galaxy Tab A9+ for the Bengle, over a USB cable: from a factory-fresh tablet
+    to the latest Samsung software, Decaid, Decent Help, the Bengle wallpaper and nothing else.</p>
+  <div id="unsupported" hidden class="warn">This page needs Google Chrome or Microsoft Edge on a computer: it uses WebUSB.</div>
+
+  <ol class="how">
+    <li>Factory reset the tablet, or take a new one, and leave it on the first setup screen.</li>
+    <li>Plug it into this computer with a USB-C cable.</li>
+    <li>Click the button and pick the tablet (<b>SAMSUNG_Android</b>) in Chrome's list. Then leave it: it takes 20–40 minutes.</li>
+  </ol>
+
+  <details id="opts">
+    <summary>Wi-Fi and options</summary>
+    <p class="note">The tablet needs Wi-Fi for Samsung's software updates. The name may end in <code>*</code> to try
+      every network that starts with it. Saved in this browser only.</p>
+    <label>Wi-Fi name <input id="ssid" autocomplete="off" placeholder="e.g. MyNetwork"></label>
+    <label>Password <input id="pass" type="password" autocomplete="off"></label>
+    <label class="cb"><input type="checkbox" id="osupdate" checked> Install Samsung's software updates</label>
+    <label class="cb"><input type="checkbox" id="forget" checked> Forget this Wi-Fi at the end (for tablets we ship)</label>
+    <label class="cb" id="anywayrow" hidden><input type="checkbox" id="anyway"> Try anyway on a tablet or Samsung software this page doesn't know</label>
+    <label id="fromrow" hidden>Start at step <select id="from"></select></label>
+  </details>
+
+  <section id="controls"><button id="start">Connect tablet and set it up</button></section>
+  <div id="banner" hidden></div>
+  <div id="choice" hidden></div>
+  <div id="status"></div>
+  <pre id="log"></pre>
+</main>
+<script type="module" src="dist/app.js"></script>
+</body>
+</html>

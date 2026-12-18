@@ -1,0 +1,20 @@
+:root { font-family: -apple-system, system-ui, sans-serif; color: #222; background: #f6f5f3; }
+main { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-weight: 600; margin-bottom: .2rem; }
+.lede { color: #555; margin-top: 0; }
+button { font: inherit; padding: .6rem 1rem; border-radius: 8px; border: 1px solid #333; background: #222; color: #fff; cursor: pointer; margin: .2rem .3rem .2rem 0; }
+button.secondary { background: #fff; color: #222; }
+button:disabled { opacity: .4; cursor: default; }
+#log { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .8rem; min-height: 12rem; max-height: 60vh; overflow: auto; font-size: 13px; white-space: pre-wrap; }
+.warn { background: #fff3cd; border: 1px solid #e0c36a; padding: .6rem .8rem; border-radius: 8px; }
+.how { line-height: 1.6; }
+details { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .6rem .9rem; margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+label { display: block; margin: .5rem 0; }
+label input:not([type=checkbox]), select { font: inherit; padding: .35rem .5rem; margin-left: .4rem; border: 1px solid #bbb; border-radius: 6px; width: 16rem; }
+.note { color: #555; font-size: 14px; }
+#banner { background: #c0392b; color: #fff; font-size: 1.3rem; font-weight: 600; padding: 1rem 1.2rem; border-radius: 8px; margin: 1rem 0; }
+#status { font-weight: 600; margin: .8rem 0 .4rem; }
+.done { color: #1e7e34; }
+#choice { background: #fff; border: 2px solid #222; border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+#choice p { margin-top: 0; font-weight: 600; }

@@ -5,3 +5,4 @@ logs/
 __pycache__/
 help-app/build/
 qr-setup/
+web/node_modules/
